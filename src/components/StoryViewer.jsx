@@ -156,12 +156,12 @@ export default function StoryViewer({
 
             return (
               <div
-                key={i}
+                key={`${currentUser.id}-${i}`}
                 className="flex-1 h-[2.5px] bg-white/35 rounded-sm overflow-hidden"
               >
                 <div
                   className={`h-full bg-white rounded-sm ${
-                    i === storyIndex
+                    i === storyIndex && progress > 0
                       ? 'transition-[width] duration-100 ease-linear'
                       : ''
                   }`}
