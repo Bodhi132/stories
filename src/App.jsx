@@ -13,8 +13,7 @@ export default function App() {
 
   const handleMarkSeen = useCallback((userId, storyId) => {
     setSeenStories((prev) => {
-      const userSeen = prev[userId] || new Set()
-      if (userSeen.has?.(storyId) || (prev[userId] && prev[userId][storyId])) return prev
+      if (prev[userId]?.[storyId]) return prev
       return {
         ...prev,
         [userId]: { ...(prev[userId] || {}), [storyId]: true },
@@ -35,46 +34,45 @@ export default function App() {
     setViewerState(null)
   }, [])
 
-  const handleNavigate = useCallback(
-    (direction) => {
-      setViewerState((prev) => {
-        if (!prev) return null
-        const currentUser = storyData[prev.userIndex]
+  const handleNavigate = useCallback((direction) => {
+    setViewerState((prev) => {
+      if (!prev) return null
+      const currentUser = storyData[prev.userIndex]
 
-        if (direction === 'next') {
-          if (prev.storyIndex < currentUser.stories.length - 1) {
-            return { ...prev, storyIndex: prev.storyIndex + 1 }
-          }
-          if (prev.userIndex < storyData.length - 1) {
-            return { userIndex: prev.userIndex + 1, storyIndex: 0 }
-          }
-          return null
+      if (direction === 'next') {
+        if (prev.storyIndex < currentUser.stories.length - 1) {
+          return { ...prev, storyIndex: prev.storyIndex + 1 }
         }
-
-        if (direction === 'prev') {
-          if (prev.storyIndex > 0) {
-            return { ...prev, storyIndex: prev.storyIndex - 1 }
-          }
-          if (prev.userIndex > 0) {
-            const prevUser = storyData[prev.userIndex - 1]
-            return {
-              userIndex: prev.userIndex - 1,
-              storyIndex: prevUser.stories.length - 1,
-            }
-          }
-          return prev
+        if (prev.userIndex < storyData.length - 1) {
+          return { userIndex: prev.userIndex + 1, storyIndex: 0 }
         }
+        return null
+      }
 
+      if (direction === 'prev') {
+        if (prev.storyIndex > 0) {
+          return { ...prev, storyIndex: prev.storyIndex - 1 }
+        }
+        if (prev.userIndex > 0) {
+          const prevUser = storyData[prev.userIndex - 1]
+          return {
+            userIndex: prev.userIndex - 1,
+            storyIndex: prevUser.stories.length - 1,
+          }
+        }
         return prev
-      })
-    },
-    []
-  )
+      }
+
+      return prev
+    })
+  }, [])
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1 className="app-logo">Instagram</h1>
+    <div className="max-w-[480px] mx-auto h-full flex flex-col bg-ig-bg relative">
+      <header className="flex items-center justify-center px-4 py-3.5 border-b border-ig-border shrink-0">
+        <h1 className="text-[22px] font-bold tracking-tight bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text text-transparent">
+          Instagram
+        </h1>
       </header>
 
       <StoryTray
@@ -83,9 +81,9 @@ export default function App() {
         isUserFullySeen={isUserFullySeen}
       />
 
-      <div className="feed-placeholder">
-        <div className="feed-placeholder-icon">
-          <svg fill="none" viewBox="0 0 24 24" strokeWidth="1.5">
+      <div className="flex-1 flex flex-col items-center justify-center gap-4 px-10 opacity-40">
+        <div className="w-16 h-16 rounded-full border-2 border-ig-secondary flex items-center justify-center">
+          <svg className="w-7 h-7 stroke-ig-secondary" fill="none" viewBox="0 0 24 24" strokeWidth="1.5">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -93,7 +91,7 @@ export default function App() {
             />
           </svg>
         </div>
-        <p className="feed-placeholder-text">
+        <p className="text-sm text-ig-secondary text-center leading-relaxed">
           Tap a story above to begin viewing
         </p>
       </div>
