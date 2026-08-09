@@ -1,15 +1,35 @@
-import { useState, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import storyData from './data/stories.json'
 import StoryTray from './components/StoryTray.jsx'
 import StoryViewer from './components/StoryViewer.jsx'
 
 export default function App() {
   const [viewerState, setViewerState] = useState(null)
-  const [seenStories, setSeenStories] = useState({})
+  const [seenStories, setSeenStories] = useState(() => {
+    try {
+      const saved = localStorage.getItem('ig_seen_stories')
+      return saved ? JSON.parse(saved) : {}
+    } catch (e) {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ig_seen_stories', JSON.stringify(seenStories))
+    } catch (e) {
+      // Ignore write errors
+    }
+  }, [seenStories])
 
   const handleOpenStory = useCallback((userIndex) => {
-    setViewerState({ userIndex, storyIndex: 0 })
-  }, [])
+    const user = storyData[userIndex]
+    const userSeen = seenStories[user.id] || {}
+    let firstUnseenIndex = user.stories.findIndex((s) => !userSeen[s.id])
+    if (firstUnseenIndex === -1) firstUnseenIndex = 0
+
+    setViewerState({ userIndex, storyIndex: firstUnseenIndex })
+  }, [seenStories])
 
   const handleMarkSeen = useCallback((userId, storyId) => {
     setSeenStories((prev) => {

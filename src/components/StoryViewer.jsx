@@ -17,6 +17,7 @@ export default function StoryViewer({
   const [headerHidden, setHeaderHidden] = useState(false)
   const [restartCounter, setRestartCounter] = useState(0)
 
+  const imgRef = useRef(null)
   const rafRef = useRef(null)
   const startTimeRef = useRef(0)
   const elapsedBeforePauseRef = useRef(0)
@@ -83,6 +84,12 @@ export default function StoryViewer({
     setImageLoaded(true)
   }, [])
 
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete) {
+      setImageLoaded(true)
+    }
+  }, [currentStory])
+
   const handlePointerDown = useCallback(() => {
     if (!imageLoaded) return
     isHoldingRef.current = false
@@ -144,6 +151,7 @@ export default function StoryViewer({
           </div>
         )}
         <img
+          ref={imgRef}
           key={currentStory.id}
           className="w-full h-full object-cover block"
           src={currentStory.imageUrl}
