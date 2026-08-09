@@ -15,6 +15,7 @@ export default function StoryViewer({
   const [progress, setProgress] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [headerHidden, setHeaderHidden] = useState(false)
+  const [restartCounter, setRestartCounter] = useState(0)
 
   const rafRef = useRef(null)
   const startTimeRef = useRef(0)
@@ -76,23 +77,25 @@ export default function StoryViewer({
           performance.now() - startTimeRef.current
       }
     }
-  }, [imageLoaded, isPaused, onNavigate])
+  }, [imageLoaded, isPaused, onNavigate, restartCounter])
 
   const handleImageLoad = useCallback(() => {
     setImageLoaded(true)
   }, [])
 
   const handlePointerDown = useCallback(() => {
+    if (!imageLoaded) return
     isHoldingRef.current = false
     holdTimerRef.current = setTimeout(() => {
       isHoldingRef.current = true
       setIsPaused(true)
       setHeaderHidden(true)
     }, HOLD_THRESHOLD)
-  }, [])
+  }, [imageLoaded])
 
   const handlePointerUp = useCallback(
     (direction) => {
+      if (!imageLoaded) return
       clearTimeout(holdTimerRef.current)
 
       if (isHoldingRef.current) {
@@ -100,11 +103,19 @@ export default function StoryViewer({
         setIsPaused(false)
         setHeaderHidden(false)
       } else {
-        cancelAnimationFrame(rafRef.current)
-        onNavigate(direction)
+        if (direction === 'prev' && userIndex === 0 && storyIndex === 0) {
+          versionRef.current += 1
+          cancelAnimationFrame(rafRef.current)
+          setProgress(0)
+          elapsedBeforePauseRef.current = 0
+          setRestartCounter((c) => c + 1)
+        } else {
+          cancelAnimationFrame(rafRef.current)
+          onNavigate(direction)
+        }
       }
     },
-    [onNavigate]
+    [onNavigate, imageLoaded, userIndex, storyIndex]
   )
 
   const handlePointerCancel = useCallback(() => {
@@ -207,7 +218,7 @@ export default function StoryViewer({
 
       <div className="absolute inset-0 z-[5] flex select-none">
         <div
-          className="w-[30%] h-full cursor-pointer"
+          className="w-1/2 h-full cursor-pointer"
           onPointerDown={handlePointerDown}
           onPointerUp={() => handlePointerUp('prev')}
           onPointerLeave={handlePointerCancel}
@@ -215,7 +226,7 @@ export default function StoryViewer({
           onContextMenu={(e) => e.preventDefault()}
         />
         <div
-          className="w-[70%] h-full cursor-pointer"
+          className="w-1/2 h-full cursor-pointer"
           onPointerDown={handlePointerDown}
           onPointerUp={() => handlePointerUp('next')}
           onPointerLeave={handlePointerCancel}
