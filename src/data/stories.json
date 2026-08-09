@@ -1,77 +1,153 @@
 [
   {
     "id": "user_1",
-    "username": "wanderlust.jess",
+    "username": "jessy",
     "avatarUrl": "https://i.pravatar.cc/150?img=1",
     "stories": [
-      { "id": "s1_1", "imageUrl": "https://picsum.photos/id/1015/1080/1920", "timestamp": "2h" },
-      { "id": "s1_2", "imageUrl": "https://picsum.photos/id/1016/1080/1920", "timestamp": "1h" },
-      { "id": "s1_3", "imageUrl": "https://picsum.photos/id/1018/1080/1920", "timestamp": "45m" }
+      {
+        "id": "s1_1",
+        "imageUrl": "https://picsum.photos/id/1015/1080/1920",
+        "timestamp": "2h"
+      },
+      {
+        "id": "s1_2",
+        "imageUrl": "https://picsum.photos/id/1016/1080/1920",
+        "timestamp": "1h"
+      },
+      {
+        "id": "s1_3",
+        "imageUrl": "https://picsum.photos/id/1018/1080/1920",
+        "timestamp": "45m"
+      }
     ]
   },
   {
     "id": "user_2",
-    "username": "chef_marco",
+    "username": "marco",
     "avatarUrl": "https://i.pravatar.cc/150?img=3",
     "stories": [
-      { "id": "s2_1", "imageUrl": "https://picsum.photos/id/1020/1080/1920", "timestamp": "3h" },
-      { "id": "s2_2", "imageUrl": "https://picsum.photos/id/1021/1080/1920", "timestamp": "2h" }
+      {
+        "id": "s2_1",
+        "imageUrl": "https://picsum.photos/id/1020/1080/1920",
+        "timestamp": "3h"
+      },
+      {
+        "id": "s2_2",
+        "imageUrl": "https://picsum.photos/id/1021/1080/1920",
+        "timestamp": "2h"
+      }
     ]
   },
   {
     "id": "user_3",
-    "username": "urban_nina",
+    "username": "nina",
     "avatarUrl": "https://i.pravatar.cc/150?img=5",
     "stories": [
-      { "id": "s3_1", "imageUrl": "https://picsum.photos/id/1024/1080/1920", "timestamp": "5h" },
-      { "id": "s3_2", "imageUrl": "https://picsum.photos/id/1025/1080/1920", "timestamp": "4h" },
-      { "id": "s3_3", "imageUrl": "https://picsum.photos/id/1029/1080/1920", "timestamp": "3h" },
-      { "id": "s3_4", "imageUrl": "https://picsum.photos/id/1031/1080/1920", "timestamp": "1h" }
+      {
+        "id": "s3_1",
+        "imageUrl": "https://picsum.photos/id/1024/1080/1920",
+        "timestamp": "5h"
+      },
+      {
+        "id": "s3_2",
+        "imageUrl": "https://picsum.photos/id/1025/1080/1920",
+        "timestamp": "4h"
+      },
+      {
+        "id": "s3_3",
+        "imageUrl": "https://picsum.photos/id/1029/1080/1920",
+        "timestamp": "3h"
+      },
+      {
+        "id": "s3_4",
+        "imageUrl": "https://picsum.photos/id/1031/1080/1920",
+        "timestamp": "1h"
+      }
     ]
   },
   {
     "id": "user_4",
-    "username": "fitness.sam",
+    "username": "sam",
     "avatarUrl": "https://i.pravatar.cc/150?img=8",
     "stories": [
-      { "id": "s4_1", "imageUrl": "https://picsum.photos/id/1035/1080/1920", "timestamp": "6h" }
+      {
+        "id": "s4_1",
+        "imageUrl": "https://picsum.photos/id/1035/1080/1920",
+        "timestamp": "6h"
+      }
     ]
   },
   {
     "id": "user_5",
-    "username": "artby.luna",
+    "username": "luna",
     "avatarUrl": "https://i.pravatar.cc/150?img=9",
     "stories": [
-      { "id": "s5_1", "imageUrl": "https://picsum.photos/id/1036/1080/1920", "timestamp": "8h" },
-      { "id": "s5_2", "imageUrl": "https://picsum.photos/id/1037/1080/1920", "timestamp": "7h" }
+      {
+        "id": "s5_1",
+        "imageUrl": "https://picsum.photos/id/1036/1080/1920",
+        "timestamp": "8h"
+      },
+      {
+        "id": "s5_2",
+        "imageUrl": "https://picsum.photos/id/1037/1080/1920",
+        "timestamp": "7h"
+      }
     ]
   },
   {
     "id": "user_6",
-    "username": "tech_ravi",
+    "username": "ravi",
     "avatarUrl": "https://i.pravatar.cc/150?img=11",
     "stories": [
-      { "id": "s6_1", "imageUrl": "https://picsum.photos/id/1039/1080/1920", "timestamp": "4h" },
-      { "id": "s6_2", "imageUrl": "https://picsum.photos/id/1040/1080/1920", "timestamp": "3h" },
-      { "id": "s6_3", "imageUrl": "https://picsum.photos/id/1041/1080/1920", "timestamp": "2h" }
+      {
+        "id": "s6_1",
+        "imageUrl": "https://picsum.photos/id/1039/1080/1920",
+        "timestamp": "4h"
+      },
+      {
+        "id": "s6_2",
+        "imageUrl": "https://picsum.photos/id/1040/1080/1920",
+        "timestamp": "3h"
+      },
+      {
+        "id": "s6_3",
+        "imageUrl": "https://picsum.photos/id/1041/1080/1920",
+        "timestamp": "2h"
+      }
     ]
   },
   {
     "id": "user_7",
-    "username": "bookish_ella",
+    "username": "ella",
     "avatarUrl": "https://i.pravatar.cc/150?img=16",
     "stories": [
-      { "id": "s7_1", "imageUrl": "https://picsum.photos/id/1042/1080/1920", "timestamp": "9h" },
-      { "id": "s7_2", "imageUrl": "https://picsum.photos/id/1043/1080/1920", "timestamp": "8h" }
+      {
+        "id": "s7_1",
+        "imageUrl": "https://picsum.photos/id/1042/1080/1920",
+        "timestamp": "9h"
+      },
+      {
+        "id": "s7_2",
+        "imageUrl": "https://picsum.photos/id/1043/1080/1920",
+        "timestamp": "8h"
+      }
     ]
   },
   {
     "id": "user_8",
-    "username": "dj_phoenix",
+    "username": "phoenix",
     "avatarUrl": "https://i.pravatar.cc/150?img=12",
     "stories": [
-      { "id": "s8_1", "imageUrl": "https://picsum.photos/id/1044/1080/1920", "timestamp": "1h" },
-      { "id": "s8_2", "imageUrl": "https://picsum.photos/id/1045/1080/1920", "timestamp": "30m" }
+      {
+        "id": "s8_1",
+        "imageUrl": "https://picsum.photos/id/1044/1080/1920",
+        "timestamp": "1h"
+      },
+      {
+        "id": "s8_2",
+        "imageUrl": "https://picsum.photos/id/1045/1080/1920",
+        "timestamp": "30m"
+      }
     ]
   }
 ]

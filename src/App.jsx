@@ -91,7 +91,7 @@ export default function App() {
     <div className="max-w-[480px] mx-auto h-full flex flex-col bg-ig-bg relative">
       <header className="flex items-center justify-center px-4 py-3.5 border-b border-ig-border shrink-0">
         <h1 className="text-[22px] font-bold tracking-tight bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text text-transparent">
-          Instagram
+          Stories
         </h1>
       </header>
 
@@ -100,21 +100,6 @@ export default function App() {
         onOpenStory={handleOpenStory}
         isUserFullySeen={isUserFullySeen}
       />
-
-      <div className="flex-1 flex flex-col items-center justify-center gap-4 px-10 opacity-40">
-        <div className="w-16 h-16 rounded-full border-2 border-ig-secondary flex items-center justify-center">
-          <svg className="w-7 h-7 stroke-ig-secondary" fill="none" viewBox="0 0 24 24" strokeWidth="1.5">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"
-            />
-          </svg>
-        </div>
-        <p className="text-sm text-ig-secondary text-center leading-relaxed">
-          Tap a story above to begin viewing
-        </p>
-      </div>
 
       {viewerState && (
         <StoryViewer
